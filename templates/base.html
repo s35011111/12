@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Restaurant Table Booking{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'description' %}">Ресторан №1</a>
+            <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Главная
+            </button>
+            <ul class="dropdown-menu">
+              <li><h6 class="dropdown-header">Главная информация</h6></li>
+              <li><a class="dropdown-item" href="{% url 'description' %}">Описание</a></li>
+              <li><a class="dropdown-item" href="{% url 'services' %}">Услуги</a></li>
+                <li><a class="dropdown-item" href="{% url 'contacts' %}">Контактная информация</a></li><li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="{% url 'contact' %}">Обратная связь</a></li>
+            </ul>
+          </div>
+
+
+            <div class="dropdown">
+            <button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              О ресторане
+            </button>
+            <ul class="dropdown-menu">
+
+              <li><a class="dropdown-item" href="{% url 'history' %}">История ресторана</a></li>
+             <li><a class="dropdown-item" href="{% url 'goals' %}">Миссия и ценности</a></li>
+              <li><a class="dropdown-item" href="{% url 'team_members' %}">Команда</a></li>
+            </ul>
+          </div>
+                {% if user.is_authenticated %}
+                        <div class="dropdown"><button class="btn btn-dark dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Бронирование
+                        </button>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'create_booking' %}">Бронирование столика</a></li>
+                        <li><a class="dropdown-item" href="{% url 'my_bookings' %}">История бронирований</a></li>
+                         </ul>
+                        </div>
+                    {% endif %}
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="{% url 'availability' %}">Доступность столиков</a></li>
+
+
+                        {% if user.is_authenticated %}
+                        <li class="nav-item"><form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link nav-link">Выйти</button>
+                            </form>
+                        </li>
+
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Войти</a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            &copy; {% now "Y" %} Ресторан №1. Все права защищены.
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

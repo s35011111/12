@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Команда{% endblock %}
+{% block content %}<h1>Команда</h1>
+{% if not team_members%} Здесь ничего нет
+{%else%}<ul>
+{% for t in team_members %}
+<div><li>   {{t.name}} - {{t.position}}
+    {{t.description}}
+    {{t.photo}}
+</li></div>
+{% endfor %}</ul>
+{%endif%}
+
+
+{% endblock %}
+
+
