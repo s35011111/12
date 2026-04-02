@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}список зарезервированных столов{% endblock %}
+{% block content %}
+<h1>список зарезервированных столов</h1>
+{% if not bookings%} Здесь ничего нет
+{%else%}<ul>
+{% for m in bookings %}
+<div >
+    {{m.table}} - {{m.date}} - {{m.time_slot}}
+
+<a class="btn btn-light btn-sm" href="{%url 'booking_delete' m.pk%}">Удалить</a>
+<a class="btn btn-light btn-sm" href="{%url 'booking_update' m.pk%}">Изменить</a>
+
+
+
+</div>
+{% endfor %}</ul>
+{%endif%}
+
+{% endblock %}

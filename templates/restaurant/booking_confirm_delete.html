@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Удаление</h2>
+записи: {{booking.table}} - {{booking.date}} - {{booking.time_slot}}
+<p></p>
+<form method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-dark">
+        Удалить
+    </button>
+
+</form>
+{% endblock %}
